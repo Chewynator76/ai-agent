@@ -1,5 +1,8 @@
 import os
 import subprocess
+from google import genai
+from google.genai import types
+
 
 def run_python_file(working_directory, file_path, args=None):
     #does coding magic to make the file path work
@@ -39,3 +42,25 @@ def run_python_file(working_directory, file_path, args=None):
         return f"Error: failure when running {file_path}"
     
     return output_str.rstrip("\n")
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Executes python files with optional arguments, returning data on the success of the operation",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path"],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The path to the python file we want to run, relative to the working directory (default is the working directory itself)",
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(
+                    type=types.Type.STRING
+                ),
+                description="One or more strings to serve as arguments for the python file we run, by default it equals None",
+            ),
+        },
+    ),
+)

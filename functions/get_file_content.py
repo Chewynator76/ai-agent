@@ -1,4 +1,7 @@
 import os
+from google import genai
+from google.genai import types
+
 
 def get_file_content(working_directory, file_path):
         #does coding magic to make the file path work
@@ -24,3 +27,18 @@ def get_file_content(working_directory, file_path):
             return f"problem with reading {file_path}"
         
         return file_content_string
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Reads a specified file's contents and returns the contents of the specified file",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path"],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The path to the file to read the contents of, relative to the working directory (default is the working directory itself)",
+            ),
+        },
+    ),
+)

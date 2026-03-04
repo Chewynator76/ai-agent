@@ -1,4 +1,7 @@
 import os
+from google import genai
+from google.genai import types
+
 
 def write_file(working_directory, file_path, content):
     #does coding magic to make the file path work
@@ -25,3 +28,22 @@ def write_file(working_directory, file_path, content):
         return f"Error: attempt to write in {file_path} failed."
         
     return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Overwrites a file with new text or creates a new file containing text",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        required=["file_path", "content"],
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The path to the file we want to overwrite or the path to a new file to be created, relative to the working directory (default is the working directory itself)",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="Text to fill the targeted file",
+            ),
+        },
+    ),
+)
